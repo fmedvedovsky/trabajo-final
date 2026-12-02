@@ -2,8 +2,9 @@
 #show: settings
 
 #outline()
-#pagebreak()
 
+#pagebreak()
+#set page(numbering: "1", number-align: right)
 
 = Introducción
 #lorem(50)
