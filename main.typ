@@ -1,6 +1,10 @@
 #import "settings.typ": settings
 #show: settings
 
+#outline()
+#pagebreak()
+
+
 = Introducción
 #lorem(50)
 
@@ -16,6 +20,7 @@
 
 
 == Importancia
+@fjeldberg2008polyglot
 @malone2014interoperability
 
 == Mecanismos de interoperabilidad
