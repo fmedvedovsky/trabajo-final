@@ -15,9 +15,10 @@ El objetivo de este trabajo es detallar los aspectos a tener en cuenta a la hora
 
 = Programación políglota
 == Concepto
-@brooks1987no
-@fjeldberg2008polyglot
+La programación políglota (también encontrada en la literatura como programación multilenguaje o composición de lenguajes) es una práctica dentro del desarrollo de software que consiste en la utilización de dos o más lenguajes de programación para desarrollar los componentes de un sistema. La misma opera bajo la idea de que no existe una única herramienta que resuelva eficientemente el desarrollo de software @brooks1987no y busca aumentar la productividad del desarrollador permitiendo que este: utilice el mejor lenguaje para cada requerimiento, migre gradualmente proyectos existentes de un lenguaje a otro y reuse código fuente existente @grimmer2015high.
 
+Una de las primeras definiciones académicas de programación multilenguaje apareció en 2008 en la tesis de maestría de Fjeldberg @fjeldberg2008polyglot donde se la describe como: "programar en más de un lenguaje dentro de un mismo contexto, donde el contexto es dentro de un equipo o de varios, donde la integración entre las aplicaciones resultantes requiere de conocimiento acerca de los lenguajes involucrados". Esta definición resalta la importancia de que los desarrolladores conozcan los lenguajes de programación involucrados en la integración de las aplicaciones ya que de otro modo podrían considerarse como sistemas separados que simplemente interoperan.
+[COMPLETAR]
 
 == Importancia
 @fjeldberg2008polyglot
