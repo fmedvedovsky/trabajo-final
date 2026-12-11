@@ -6,6 +6,8 @@
 
   set heading(numbering: "1.1")
 
+  set list(indent: 1em)
+
   show heading: set block(below: 1em)
 
   document

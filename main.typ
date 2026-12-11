@@ -21,11 +21,32 @@ Una de las primeras definiciones académicas de programación multilenguaje apar
 [COMPLETAR]
 
 == Importancia
-@fjeldberg2008polyglot
-@malone2014interoperability
-@grimmer2015high
+La programación políglota es una pŕactica importante ya que facilita la escritura de código y el mantenimiento de los programas @fjeldberg2008polyglot a los desarrolladores de software. La programación multilenguaje debe su relevancia a tres motivos principales los cuáles se describen en esta sección.
+
+=== Sacar ventaja de las características de los lenguajes
+El primer motivo de la importancia de la programación políglota es sacar ventaja de las características de los lenguajes. La programación multilenguaje permite utilizar los lenguajes cuyas características se ajusten para resolver los requerimientos de la aplicación @grimmer2015high. Utilizar lenguajes de programación adecuados para un requerimiento permite generar soluciones más simples y cortas gracias a los patrones propios del lenguaje lo que aumenta la productividad y facilita el mantenimiento de las aplicaciones @fjeldberg2008polyglot. Un ejemplo de esto podría ser el caso de que una aplicación desarrollada en un lenguaje como Java que necesita incorporar un módulo que haga procesamiento de archivos XML y en lugar de utilizar una librería de XML para cumplir con los requerimientos se utilice un lenguaje que tenga soporte nativo para XML como lo es Scala @fjeldberg2008polyglot.
+
+
+=== Tratamiento de proyectos existentes
+El segundo motivo de la importancia de la programación políglota es el tratamiento de proyectos existentes. Con tratamiento de proyectos existentes hacemos referencia a la utilización de programación políglota para la extensión o migración gradual de sistemas ya hechos en un lenguaje dado @grimmer2015high @malone2014interoperability. Ejemplos de esta forma de utilización de la programación multilenguaje son:
+- Un ejemplo de extensión podría ser la extensión de un sistema heredado que fue programado en COBOL al que se le quiere añadir una interfaz web y cuyo equipo de desarrollo original ya no se encuentra trabajando en la organización. En este caso podría ser más rápido y/o menos costoso que el equipo actual utilice programación multilenguaje para desarrollar un puente al código COBOL en un lenguaje que conozcan y que la interfaz web interactúe con dicho puente @malone2014interoperability.
+- Un ejemplo de migración gradual podría ser un sistema hecho íntegramente en Python y que el equipo de desarrollo responsable del mismo quiera migrar a un lenguaje más rápido como lo puede ser C para mejorar el rendimiento de la aplicación. Entonces para evitar el costo de reescribir todo el sistema de una vez, el equipo puede utilizar programación multilenguaje tomando de a un módulo por vez para realizar la migración del mismo hasta que no queden módulos para migrar. En caso de que la utilización del nuevo lenguaje falle, el equipo no invirtió excesivos recursos en el intento.
+
+
+=== Reutilización de código
+El tercer y último gran motivo de la importancia de la programación políglota es la reutilización de código fuente. La programación multilenguaje permite que los programadores accedan a una gran variedad de librerías robustas y completas de funciones que de otro modo no se encontrarían disponibles en el lenguaje que se encuentran utilizando. Ejemplo de este uso de la programación políglota es cuando un desarrollador utiliza una librería como raylib (librería orientada al desarrollo de videojuegos) desde un lenguaje que no cuenta con la misma ni con alternativas serias como puede ser Ada.
 
 == Mecanismos de interoperabilidad
+
+=== Invocación de funciones foráneas (FFI)
+
+=== Invocación implícita
+
+=== Encarnación
+
+=== Interacción oculta
+
+=== Máquinas virtuales (VMs)
 
 @grimmer2015high
 
@@ -40,7 +61,33 @@ Una de las primeras definiciones académicas de programación multilenguaje apar
 @von2024integrating
 
 == Desafíos de la programación políglota
-@mussbacher2024polyglot
+En un trabajo de 2024 @mussbacher2024polyglot, se describen los desafíos que todavía no se han resuelto de la programación políglota, agrupándolos en desafíos técnicos, desafíos relacionados a los procesos, desafíos educativos y desafíos comunitarios. Los mismos sirven para identificar líneas de investigación relacionadas a la programación multilenguaje y se presentan a continuación.
+
+=== Desafíos técnicos
+Dentro de esta categoría de desafíos se encuentran:
+- El desarrollo de herramientas y técnicas para la comprensión, análisis y documentación del software políglota.
+- El desarrollo de herramientas y técnicas para la puesta a prueba de los programas políglotas y sus diferentes interacciones.
+- La revisión de las técnicas de seguridad del software en el contexto del desarrollo políglota.
+- La generación de código para programas políglotas que incluya la lógica de integración.
+- La capitalización de los LLMs entrenados en múltiples lenguajes.
+
+=== Desafíos relacionados a los procesos
+Dentro de esta categoría de desafíos se encuentran:
+- El desarrollo de estrategias para determinar la combinación más apropiada de lenguajes a usar para un problema dado.
+- La identificación de antipatrones de combinaciones de lenguajes en base a proyectos fallidos.
+- El desarrollo de una teoría de ventajas y desventajas (tradeoffs) entre productividad y complejidad involucradas en la programación políglota.
+- El desarrollo de herramientas y técnicas para el análisis del impacto políglota que permitan realizar razonamientos en varios lenguajes a la vez.
+
+=== Desafíos educativos
+Dentro de esta categoría se encuentran:
+- Encontrar formas para transmitir las complejidades políglotas de la vida real a los estudiantes, que están acostumbrados a proyectos de laboratorio.
+- Enriquecer las prácticas docentes con ejemplos de actividades y técnicas de desarrollo políglota, con el fin de ofrecer una visión más integral del desarrollo de software en la vida real.
+
+=== Desafíos comunitarios
+Dentro de esta categoría se encuentran:
+- La identificación de similitudes y diferencias en la terminología relacionada al desarrollo políglota utilizada por diferentes comunidades.
+- La fomentación del intercambio de ideas entre comunidades, con el objetivo de romper el aislamiento a la hora de trabajar en programación políglota.
+- La elaboración de una terminología unificada relacionada al desarrollo multilenguaje.
 
 = Conclusiones
 
