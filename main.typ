@@ -7,7 +7,7 @@
 #set page(numbering: "1", number-align: right)
 
 = Introducción
-La programación políglota (también encontrada en la literatura como programación multilenguaje o composición de lenguajes) es una práctica dentro del desarrollo de software que consiste en la utilización de dos o más lenguajes de programación para desarrollar los componentes de un sistema. La misma opera bajo la idea de que no existe una única herramienta que resuelva eficientemente el desarrollo de software @brooks1987no y busca aumentar la productividad del desarrollador permitiendo que este: utilice el mejor lenguaje para cada requerimiento, migre gradualmente proyectos existentes de un lenguaje a otro y reuse código fuente existente @grimmer2015high.
+La programación políglota (también encontrada en la literatura como programación multilenguaje @fjeldberg2008polyglot, composición de lenguajes @grimmer2015high o desarrollo de software multilenguaje @mayer2017multi) es una práctica dentro del desarrollo de software que consiste en la utilización de dos o más lenguajes de programación para desarrollar los componentes de un sistema. La misma opera bajo la idea de que no existe una única herramienta que resuelva eficientemente el desarrollo de software @brooks1987no y busca aumentar la productividad del desarrollador permitiendo que este: utilice el mejor lenguaje para cada requerimiento, migre gradualmente proyectos existentes de un lenguaje a otro y reuse código fuente existente @grimmer2015high.
 
 La aparición en la literatura de la programación políglota es bastante reciente, con una de sus primeras definiciones escritas en el año 2008 en la tesis de maestría de Fjeldberg @fjeldberg2008polyglot donde se la describe como: "programar en más de un lenguaje dentro de un mismo contexto, donde el contexto es dentro de un equipo o de varios, donde la integración entre las aplicaciones resultantes requiere de conocimiento acerca de los lenguajes involucrados". Esta recencia viene acompañada de desafíos que aún no se han resuelto como la falta de unificación en la terminología, la falta de estrategias para realizar combinaciones de lenguajes, entre otros @mussbacher2024polyglot.
 
@@ -15,7 +15,7 @@ El objetivo de este trabajo es detallar los aspectos a tener en cuenta a la hora
 
 = Programación políglota
 == Concepto
-La programación políglota (también encontrada en la literatura como programación multilenguaje o composición de lenguajes) es una práctica dentro del desarrollo de software que consiste en la utilización de dos o más lenguajes de programación para desarrollar los componentes de un sistema. La misma opera bajo la idea de que no existe una única herramienta que resuelva eficientemente el desarrollo de software @brooks1987no y busca aumentar la productividad del desarrollador permitiendo que este: utilice el mejor lenguaje para cada requerimiento, migre gradualmente proyectos existentes de un lenguaje a otro y reuse código fuente existente @grimmer2015high.
+La programación políglota (también encontrada en la literatura como programación multilenguaje @fjeldberg2008polyglot, composición de lenguajes @grimmer2015high o desarrollo de software multilenguaje @mayer2017multi) es una práctica dentro del desarrollo de software que consiste en la utilización de dos o más lenguajes de programación para desarrollar los componentes de un sistema. La misma opera bajo la idea de que no existe una única herramienta que resuelva eficientemente el desarrollo de software @brooks1987no y busca aumentar la productividad del desarrollador permitiendo que este: utilice el mejor lenguaje para cada requerimiento, migre gradualmente proyectos existentes de un lenguaje a otro y reuse código fuente existente @grimmer2015high.
 
 Una de las primeras definiciones académicas de programación multilenguaje apareció en 2008 en la tesis de maestría de Fjeldberg @fjeldberg2008polyglot donde se la describe como: "programar en más de un lenguaje dentro de un mismo contexto, donde el contexto es dentro de un equipo o de varios, donde la integración entre las aplicaciones resultantes requiere de conocimiento acerca de los lenguajes involucrados". Esta definición resalta la importancia de que los desarrolladores conozcan los lenguajes de programación involucrados en la integración de las aplicaciones ya que de otro modo podrían considerarse como sistemas separados que simplemente interoperan.
 [COMPLETAR]
@@ -37,18 +37,23 @@ El segundo motivo de la importancia de la programación políglota es el tratami
 El tercer y último gran motivo de la importancia de la programación políglota es la reutilización de código fuente. La programación multilenguaje permite que los programadores accedan a una gran variedad de librerías robustas y completas de funciones que de otro modo no se encontrarían disponibles en el lenguaje que se encuentran utilizando. Ejemplo de este uso de la programación políglota es cuando un desarrollador utiliza una librería como raylib (librería orientada al desarrollo de videojuegos) desde un lenguaje que no cuenta con la misma ni con alternativas serias como puede ser Ada.
 
 == Mecanismos de interoperabilidad
+Esta sección describe algunos de los mecanismos de interoperabilidad entre lenguajes más comunes. La misma se basa en la taxonomía presentada por Li W., Li L. y Cai H. @li2022vulnerability en 2022 consistente de 4 mecanismos de interoperabilidad (FFI, IMI, EBD, HIT) a la cuál se le adiciona la utilización de máquinas virtuales (VMs).
 
 === Invocación de funciones foráneas (FFI)
+La invocación de funciones foráneas (Foreign Function Invocation - FFI) @li2022vulnerability es una de las principales formas de establecer una interfaz entre los lenguajes de programación más populares, mediante la cual el lenguaje anfitrión proporciona una interfaz de funciones externas para adaptar su semántica y sus convenciones de invocación a las del lenguaje invitado. Un ejemplo de interoperabilidad por FFI es la invocación explícita de una función definida en un lenguaje secundario o invitado como (Rust) desde un lenguaje principal o anfitrión como C.
 
-=== Invocación implícita
+=== Invocación implícita (IMI)
+La invocación implícita (Implicit Invocation - IMI) @li2022vulnerability es un mecanismo mediante el cual los componentes de software escritos en lenguajes diferentes interactúan de forma implícita a través de la comunicación entre procesos (Inter-Process Communication - IPC), por ejemplo, el intercambio de mensajes basado en sockets. Este mecanismo suele observarse comúnmente en sistemas distribuidos multilingües.
 
-=== Encarnación
+=== Encarnación (EBD)
+La encarnación (Embodiment - EBD) @li2022vulnerability es un mecanismo en el cual los lenguajes implicados no interactúan mediante invocaciones explícitas o implícitas, sino a través de la incorporación de uno en el otro; la interacción real suele tener lugar dentro del sistema de ejecución subyacente (por ejemplo, el motor de un navegador web) que ejecuta el programa multilenguaje. Por lo general, estos lenguajes son interdependientes entre sí e incluso coexisten. Un ejemplo de EBD es la interacción entre HTML, CSS y JavaScript observada en las aplicaciones web.
 
-=== Interacción oculta
+=== Interacción oculta (HIT)
+La interacción oculta (Hidden Interaction - HIT) @li2022vulnerability es un mecanismo en el cual no hay ningún indicio a nivel de código de conexión, ni siquiera implícita, entre los lenguajes. La interacción suele llevarse a cabo mediante el intercambio de datos externos. Por ejemplo, un componente de Python descarga datos de la web como entradas para un analizador escrito en C.
 
 === Máquinas virtuales (VMs)
-
 @grimmer2015high
+
 
 == Programación políglota en la actualidad
 @gonzalez2023takeaways
