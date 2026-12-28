@@ -72,8 +72,8 @@ A continuación se mencionarán algunos ejemplos del uso de programación políg
 Algunos ejemplos actuales de la aplicación del enfoque políglota en el desarrollo de software son:
 - El desarrollo de páginas web, donde se utilizan dos lenguajes de propósito específico (HTML y CSS) y un lenguaje de propósito general (JavaScript).
 - El kernel de Linux, el cuál recientemente añadió soporte para el desarrollo de drivers en Rust @gonzalez2023takeaways.
-- Motores de desarrollo de videojuegos como Godot Engine, el cuál se encuentra desarrollado en C++ y cuyos usuarios al programar sus juegos tienen múltiples opciones de lenguajes como GDScript (propio del motor), C\# o C++.
-- El navegador web en desarrollo Ladybird, construido en C++ y Rust.
+- Motores de desarrollo de videojuegos como Godot Engine, el cuál se encuentra desarrollado en C++ y cuyos usuarios al programar sus juegos tienen múltiples opciones de lenguajes como GDScript (propio del motor) o C\# #footnote("https://godotengine.org/es/ y https://github.com/godotengine/godot").
+- El navegador web en desarrollo Ladybird, construido en C++ y Rust #footnote("https://github.com/LadybirdBrowser/ladybird").
 
 En la siguiente sección, se cubrirán los desafíos que aún no se han resuelto relacionados a la programación políglota.
 
@@ -109,14 +109,43 @@ Dentro de esta categoría se encuentran:
 Para cerrar el capítulo se realizará un resumen en la siguiente sección.
 
 == Resumen
-Resumiendo, la programación políglota es un enfoque prevalente dentro del desarrollo de software moderno que permite aprovechar los lenguajes de programación para resolver los problemas para los que fueron diseñados, tratar bases de código heredadas y reutilizar código existente a cambio de una mayor complejidad en el desarrollo y mantenimiento del proyecto. Para lograr este enfoque se utilizan mecanismos de interoperabilidad variados como el FFI, IMI, EBD, entre otros mecanismos. El enfoque políglota está presente en una gran variedad de softwares actuales como las páginas web que visitamos, el kernel de linux y motores de desarrollo de videojuegos como Godot. Por último, la programación multilenguaje cuenta con desafíos que aún no se han resuelto como la falta de una terminología unificada. A continuación se encuentra el siguiente capítulo de trabajo que cubrirá los aspectos a considerar al momento de adoptar el enfoque políglota y las recomendaciones que realizamos al respecto.
+Resumiendo, la programación políglota es un enfoque prevalente dentro del desarrollo de software moderno que permite aprovechar los lenguajes de programación para resolver los problemas para los que fueron diseñados, tratar bases de código heredadas y reutilizar código existente a cambio de una mayor complejidad en el desarrollo y mantenimiento del proyecto. Para lograr este enfoque se utilizan mecanismos de interoperabilidad variados como el FFI, IMI, EBD, entre otros mecanismos. El enfoque políglota está presente en una gran variedad de softwares actuales como las páginas web que visitamos, el kernel de linux y motores de desarrollo de videojuegos como Godot. Por último, la programación multilenguaje cuenta con desafíos que aún no se han resuelto como la falta de una terminología unificada. A continuación se encuentra el siguiente capítulo del trabajo que cubrirá los aspectos a considerar al momento de adoptar el enfoque políglota y las recomendaciones que se realizan al respecto.
 
 #pagebreak()
 
 = Adopción del enfoque políglota
 == Aspectos a considerar
-@sultana2016understanding
-@von2024integrating
+A la hora de decidir por la utilización de la programación políglota dentro de un proyecto de desarrollo de software es necesario tener en claro los beneficios que la misma aporta al proyecto y que estos superen las desventajas que trae consigo su aplicación. Para esto, es importante considerar y analizar varios aspectos que se detallan a continuación.
+
+=== Dominio de aplicación
+El dominio de aplicación es uno de los principales aspectos a tener en cuenta a la hora del desarrollo de un proyecto y, por ende, de la aplicación de la programación políglota. Es el segmento de la realidad para el cuál el software es desarrollado. Del mismo se extraen los requerimientos y es a partir de los mismos que se determinan los lenguajes que mejor se ajustan para su desarrollo. Además, dependiendo del dominio de aplicación es más probable la utilización de la programación políglota para el desarrollo del sistema, por ejemplo: en un contexto de desarrollo web moderno, la programación multilenguaje es ineludible debido al funcionamiento de los navegadores y los lenguajes utilizados para el desarrollo de las aplicaciones (HTML, CSS y JavaScript).
+
+=== Restricción del mínimo común denominador (MCD)
+La restricción del mínimo común denominador (MCD) @malone2014interoperability hace referencia al mayor subconjunto de conceptos (tipos de datos, estructuras de datos, etc) que pueden ser traducidos y utilizados a través de los lenguajes seleccionados. A veces la traducción de un concepto desde un lenguaje a otro no es posible o no es fácil de realizar y en algunos casos conseguir la traducción puede significar pérdida de información.
+
+=== Soporte estandarizado para la interoperabilidad
+Es importante que se tenga en cuenta la existencia del soporte estandarizado para la interoperabilidad entre los lenguajes seleccionados. Esto se debe a que si la interoperabilidad entre los lenguajes utilizados no se encuentra estandarizada, se deberá recurrir a soluciones alternativas que resultan en un empeoramiento del código, afectando a características como la portabilidad. Esto ocurrió, por ejemplo, en el caso de interoperabilidad entre C y Fortran estudiado en el trabajo de Sultana et al. @sultana2016understanding.
+
+=== Soporte basado en herramientas para la programación políglota
+La presencia de herramientas que soporten la programación políglota es otro aspecto a considerar a la hora de utilizar este enfoque. Las herramientas que dan soporte al resaltado de código, al cambio de identificadores, a la navegación del código y al marcado de errores @mayer2017multi son fundamentales para que el desarrollador pueda desenvolverse de forma eficiente, siendo estas últimas de marcado de errores las más importantes ya que facilitan la detección de fallas en el software que se encuentran en la frontera entre los lenguajes y que usualmente no son detectadas por los traductores de los mismos.
+
+=== Aumento del esfuerzo para la configuración y compilación del proyecto
+Al combinar lenguajes dentro de un mismo proyecto, los desarrolladores ya no solo deben ocuparse de la configuración de las herramientas para la compilación de cada lenguaje sino que deben integrarlas en un proceso ordenado y automatizado. Por ejemplo, en el caso de proyectos que combinen C y Rust a través del mecanismo de interoperabilidad de FFI, el código escrito en el lenguaje secundario cuyas funciones son llamadas desde el código escrito en el lenguaje principal deberá ser compilado como librería previo a la compilación del código del lenguaje principal ya que esta librería tendrá que ser enlazada al momento de la compilación. Este tema se ve cubierto en detalle en el trabajo realizado por von Perponcher-Sedlnitzki y Christian @von2024integrating.
+
+=== Motivación para la adopción
+Otro elemento importante a la hora de considerar la adopción de la programación multilenguaje es el motivo por el que se quiere tomar el enfoque. Como se comentó previamente en la sección 2.2, la programación políglota presenta grandes ventajas aunque aumentando la complejidad del desarrollo y mantenimiento del sistema. Por lo anterior, es necesario tener clara la razón por la que se quiere utilizar más de un lenguaje dentro de un mismo sistema, ya que, en caso contrario, se estaría aumentando el riesgo al fracaso del proyecto sin ningún beneficio claro.
+
+=== Tamaño del proyecto
+El tamaño del proyecto es otro aspecto a considerar, si el mismo es reducido es muy probable que los problemas puedan solucionarse utilizando un solo lenguaje de programación, por lo que la programación políglota no aportaría ventajas. Por otro lado, si el proyecto es grande con un gran abanico de problemas a resolver, es más probable que puedan utilizarse múltiples lenguajes de programación para solucionarlos.
+
+=== Conocimiento y experiencia de los desarrolladores
+Un factor crucial a la hora de adoptar un enfoque políglota es el conocimiento y experiencia de los desarrolladores involucrados.  Es de vital importancia que los desarrolladores tengan un buen nivel de conocimiento y experiencia lidiando con los lenguajes seleccionados para desenvolverse con fluidez en el desarrollo del proyecto. En caso contrario, pueden ocurrir situaciones en las que algunos miembros del equipo de desarrollo solo puedan trabajar de manera limitada en el proyecto sobre aquellos módulos implementados en los lenguajes que dominan, haciendo que decaiga la productividad.
+
+=== Rotación de personal
+A medida que un proyecto de software es mantenido y perdura en el tiempo existe la posibilidad de que el equipo de desarrollo original abandone el proyecto y deban buscarse reemplazos. El uso de la programación multilenguaje provoca que la búsqueda de reemplazos sea más difícil ya que a medida que se añaden lenguajes al proyecto el conjunto de los desarrolladores con los conocimientos suficientes para mantener el código disminuye. Además, para lograr una integración de personal efectiva al proyecto es necesaria la existencia de una documentación detallada de las decisiones que se han ido tomando por el camino tales como el mecanismo de interoperabilidad seleccionado y el motivo de tal selección, los lenguajes de programación utilizados y los motivos de su selección, entre otras decisiones.
+
+=== Fechas límite del proyecto
+Las fechas límite del proyecto son otro factor relevante a tener en consideración al momento de aplicar programación multilenguaje. La programación multilenguaje puede presentar problemas ubicados en la frontera entre los lenguajes que son díficiles de solucionar si no se cuenta con el conocimiento suficiente para entender qué está produciendo el fallo y que usualmente no son detectados por los traductores de los lenguajes.
 
 
 == Recomendaciones
